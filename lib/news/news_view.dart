@@ -6,13 +6,14 @@ import 'package:news/news/news_item.dart';
 import 'package:news/news/tab_item.dart';
 
 class NewsView extends StatefulWidget {
-  const NewsView({super.key});
-
+  String categoryId;
+  NewsView({required this.categoryId});
   @override
   State<NewsView> createState() => _NewsViewState();
 }
 
 class _NewsViewState extends State<NewsView> {
+
   int currentIndex=0;
   List<SourceModel>sources=List.generate(10,(index)=>SourceModel(name: 'source $index', id:'$index'));
   @override

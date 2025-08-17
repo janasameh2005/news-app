@@ -4,6 +4,8 @@ import 'package:news/categories/category_item.dart';
 import 'package:news/models/category_model.dart';
 
 class CategoriesView extends StatelessWidget {
+  CategoriesView ({required this.onCategorySelected});
+  void Function(CategoryModel)onCategorySelected;
   @override
   Widget build(BuildContext context) {
 return Padding(
@@ -12,7 +14,9 @@ return Padding(
     Text('Good Morning\nHere is Some News For You'
       ,style: Theme.of(context).textTheme.titleLarge,),
     Expanded(
-      child: ListView.separated(itemBuilder: (_,index)=>GestureDetector(onTap: (){},child: CategoryItem(CategoryModel.categories[index])),
+      child: ListView.separated(itemBuilder: (_,index)=>GestureDetector(onTap: (){
+onCategorySelected(CategoryModel.categories[index]);
+      },child: CategoryItem(CategoryModel.categories[index])),
           separatorBuilder: (_,__)=>SizedBox(height: 16,)
           , itemCount: CategoryModel.categories.length),
     )
