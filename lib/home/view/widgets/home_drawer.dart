@@ -1,7 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:news/app_theme.dart';
+import 'package:news/shared/widgets/app_theme.dart';
 
 class HomeDrawer extends StatelessWidget {
   VoidCallback onGoToHomeClicked;
